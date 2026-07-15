@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}
+
+Home
+
+{% endblock %}
+
+{% block content %}
+
+
+
+<div class="row mb-4">
+
+    <div class="col-lg-6 mx-auto">
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+
+                <i class="bi bi-search"></i>
+
+            </span>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="Search videos...">
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+id="noResults"
+class="text-center mt-5"
+style="display:none;">
+
+    <h3>📺 No Videos Found</h3>
+
+    <p>Try searching with another keyword.</p>
+
+</div>
+
+
+<div class="hero-section">
+
+    <div class="hero-overlay">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <h1 class="hero-title">
+                    Learn Without Limits 🚀
+                </h1>
+
+                <p class="hero-subtitle">
+                    Watch courses, save bookmarks, continue where you left off,
+                    and learn at your own pace.
+                </p>
+
+                <a href="#courses" class="btn btn-lg btn-primary hero-btn">
+                    <i class="bi bi-play-circle-fill"></i>
+                    Start Learning
+                </a>
+
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="row mb-5">
+
+    <div class="col-md-4 mb-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📹</div>
+            <h2>{{ total_videos }}</h2>
+            <p>Total Videos</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">⭐</div>
+            <h2>{{ total_bookmarks }}</h2>
+            <p>Total Bookmarks</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">▶</div>
+            <h2>{{ videos|length }}</h2>
+            <p>Available Courses</p>
+        </div>
+    </div>
+
+</div>
+
+<h2 class="mb-4">
+
+Learning Videos
+
+</h2>
+
+<div class="row" id="courses">
+
+{% for video in videos %}
+
+<div class="col-md-4 mb-4 video-card">
+
+<div class="card p-3 shadow">
+
+<img src="{{ video.thumbnail.url }}" class="card-img-top">
+
+<div class="card-body">
+
+<h4 class="video-title">{{ video.title }}</h4>
+
+<p>{{ video.description }}</p>
+
+<a
+href="{% url 'watch_video' video.id %}"
+class="btn btn-primary">
+
+Watch Video
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+{% endblock %}
